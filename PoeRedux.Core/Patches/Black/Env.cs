@@ -7,7 +7,7 @@ namespace PoeRedux.Patches.Black;
 public class Env : IPatch
 {
     public string Id => "black-env";
-    public string Name => "Env Patch";
+    public string Name => "Env 补丁";
     public string Description => "";
 
     // Settings whose { ... } value is emptied.

@@ -6,8 +6,8 @@ namespace PoeRedux.Patches;
 public class Delirium : IPatch
 {
     public string Id => "delirium";
-    public string Name => "Delirium";
-    public string Description => "No Delirium fog or ash";
+    public string Name => "癫狂";
+    public string Description => "去除癫狂迷雾与灰烬";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

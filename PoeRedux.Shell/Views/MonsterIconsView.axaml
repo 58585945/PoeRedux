@@ -68,10 +68,10 @@
                   <Button.Flyout>
                     <Flyout Placement="BottomEdgeAlignedRight">
                       <StackPanel Spacing="8" Width="306">
-                        <TextBox Text="{Binding Search}" PlaceholderText="Search icons by name" />
+                        <TextBox Text="{Binding Search}" PlaceholderText="按名称搜索图标" />
                         <TextBlock Classes="muted" Text="{Binding Note}" TextWrapping="Wrap"
                                    IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                        <TextBlock Classes="muted" Text="No icon names match." IsVisible="{Binding HasNoMatches}" />
+                        <TextBlock Classes="muted" Text="没有匹配的图标名称。" IsVisible="{Binding HasNoMatches}" />
                         <ScrollViewer MaxHeight="216">
                           <ItemsControl ItemsSource="{Binding Matches}">
                             <ItemsControl.ItemsPanel>

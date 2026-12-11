@@ -8,7 +8,7 @@ namespace PoeRedux.Patches.Black;
 public class Hlsl : IPatch
 {
     public string Id => "black-hlsl";
-    public string Name => "Hlsl Patch";
+    public string Name => "Hlsl 补丁";
     public string Description => "";
 
     private static readonly string[] Targets =

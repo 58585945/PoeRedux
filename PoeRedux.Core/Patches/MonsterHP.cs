@@ -6,8 +6,8 @@ namespace PoeRedux.Patches;
 public class MonsterHP : IPatch
 {
     public string Id => "monster-hp";
-    public string Name => "Monster Life Bars";
-    public string Description => "A life bar over every monster";
+    public string Name => "怪物血条";
+    public string Description => "每只怪物头顶显示血条";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

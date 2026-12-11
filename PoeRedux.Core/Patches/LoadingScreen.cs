@@ -10,8 +10,8 @@ namespace PoeRedux.Patches;
 public class LoadingScreen : IPatch
 {
     public string Id => "loading-screen";
-    public string Name => "Loading Screen";
-    public string Description => "No picture or tip while loading";
+    public string Name => "加载画面";
+    public string Description => "加载时不再显示图片或提示";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

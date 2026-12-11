@@ -8,7 +8,7 @@ namespace PoeRedux.Patches.Black;
 public class Ffx : IPatch
 {
     public string Id => "black-ffx";
-    public string Name => "Ffx Patch";
+    public string Name => "Ffx 补丁";
     public string Description => "";
 
     public void Collect(DirectoryNode root, PatchPlan plan)

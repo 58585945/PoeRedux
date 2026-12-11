@@ -28,8 +28,8 @@ public class ColorMods : IPatch, IPatchSettings
     }
 
     public string Id => "color-mods";
-    public string Name => "Color Mods";
-    public string Description => "Colors map mods by group";
+    public string Name => "颜色调整";
+    public string Description => "按组别给地图词缀着色";
 
     public PoeGame Game { get; }
 

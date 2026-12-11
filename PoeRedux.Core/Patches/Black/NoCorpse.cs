@@ -8,7 +8,7 @@ namespace PoeRedux.Patches.Black;
 public class NoCorpse : IPatch
 {
     public string Id => "black-nocorpse";
-    public string Name => "NoCorpse Patch";
+    public string Name => "NoCorpse 补丁";
     public string Description => "";
 
     public void Collect(DirectoryNode root, PatchPlan plan) =>

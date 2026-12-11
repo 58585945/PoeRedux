@@ -126,8 +126,8 @@ public sealed partial class ColorModsViewModel : SettingsViewModel
         Patch = patch;
         Groups = patch.Groups.Select(g => new ModGroupViewModel(g, GroupChanged)).ToList();
         Lines = _lines = patch.Lines.Select(l => new ModLineViewModel(l, this)).ToList();
-        ItemName = patch.Game == PoeGame.PoE2 ? "Waystone (Tier 15)" : "Cemetery Map";
-        TierLine = patch.Game == PoeGame.PoE2 ? "Waystone Tier: 15" : "Map Tier: 16";
+        ItemName = patch.Game == PoeGame.PoE2 ? "异界石（15 阶）" : "墓地地图";
+        TierLine = patch.Game == PoeGame.PoE2 ? "异界石阶数：15" : "地图阶数：16";
         Rebuild();
     }
 
@@ -146,7 +146,7 @@ public sealed partial class ColorModsViewModel : SettingsViewModel
     public string TierLine { get; }
 
     public int ColoredLines => Lines.Count(l => l.IsOn);
-    public override string Summary => $"{ColoredLines} lines";
+    public override string Summary => $"{ColoredLines} 行已着色";
 
     public IReadOnlyList<LineFilter> Filters { get; } = Enum.GetValues<LineFilter>();
 

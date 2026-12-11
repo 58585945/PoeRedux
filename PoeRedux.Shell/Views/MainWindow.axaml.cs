@@ -69,7 +69,7 @@ public partial class MainWindow : Window, IWindowServices
     {
         var maximized = WindowState == WindowState.Maximized;
         MaximizeIcon.Data = Geometry.Parse(maximized ? "M2.5,0.5 H9.5 V7.5 M0.5,2.5 H7.5 V9.5 H0.5 Z" : "M0.5,0.5 H9.5 V9.5 H0.5 Z");
-        ToolTip.SetTip(MaximizeButton, maximized ? "Restore" : "Maximize");
+        ToolTip.SetTip(MaximizeButton, maximized ? "还原" : "最大化");
     }
 
     /// <summary>The pointer is on a button, a text box or another control of the title bar, not on its empty part.</summary>
@@ -102,12 +102,12 @@ public partial class MainWindow : Window, IWindowServices
 
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Choose the game file",
+            Title = "选择游戏文件",
             AllowMultiple = false,
             SuggestedStartLocation = start,
             FileTypeFilter =
             [
-                new FilePickerFileType("Content.ggpk or _.index.bin") { Patterns = ["*.ggpk", "*.bin"] },
+                new FilePickerFileType("Content.ggpk 或 _.index.bin") { Patterns = ["*.ggpk", "*.bin"] },
             ],
         });
         return files.Count > 0 ? files[0].TryGetLocalPath() : null;

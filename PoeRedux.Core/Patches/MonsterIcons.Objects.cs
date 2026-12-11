@@ -34,10 +34,10 @@ public sealed partial class MonsterIcons
         string Id, string Name, string Section, ObjectKind Kind, bool InPoe2, string DefaultIcon, string[] Files,
         string? OpenState = null, string[]? Ends = null, string[]? EndFiles = null, string[]? BaseLooks = null);
 
-    public const string MonstersSection = "Monsters";
-    public const string BeastsSection = "Bestiary beasts";
-    private const string ChestsSection = "Chests";
-    private const string AzmeriSection = "Azmeri";
+    public const string MonstersSection = "怪物";
+    public const string BeastsSection = "野兽图鉴怪兽";
+    private const string ChestsSection = "宝箱";
+    private const string AzmeriSection = "阿兹麦里";
 
     private static ObjectItem Beast(string id, string name, params string[] files) =>
         new("beast_" + id, name, BeastsSection, ObjectKind.Beast, InPoe2: false, "BlightBoss", files);
@@ -101,23 +101,23 @@ public sealed partial class MonsterIcons
         Beast("war_hound", "War Hound",
             "metadata/monsters/leagueharvest/red/hound.ot", "metadata/monsters/leagueharvest/red/houndmemoryline.ot"),
 
-        new("breach", "Breach chests", ChestsSection, ObjectKind.Marker, InPoe2: true, "RewardChestBreach",
+        new("breach", "裂隙宝箱", ChestsSection, ObjectKind.Marker, InPoe2: true, "RewardChestBreach",
             ["metadata/chests/breach/brequelchestbase.ot"],
             OpenState: "open", Ends: ["StateMachine.on_or_create_state_open_1", "Chest.on_open"]),
-        new("delve", "Delve chests", ChestsSection, ObjectKind.Marker, InPoe2: false, "RewardChestFossil",
+        new("delve", "挖矿宝箱", ChestsSection, ObjectKind.Marker, InPoe2: false, "RewardChestFossil",
             ["metadata/chests/delvechests/delvechestbase.ot"],
             OpenState: "delve_chest_open",
             Ends: ["StateMachine.on_or_create_state_delve_chest_open_1", "Transitionable.on_transition", "Chest.on_open"]),
 
-        Azmeri("altar", "Altars", "IncursionCraftingBenchSacrifice", AzmeriActivated, "azmerialtarbase"),
-        Azmeri("buff_effigy", "Buff effigies", "DescensionShrine", AzmeriActivated, "azmeribuffeffigy"),
-        Azmeri("dust_converter", "Dust converters", "HarvestHorticraftingStation", AzmeriActivated, "azmeridustconverter"),
-        Azmeri("flask_refill", "Flask refills", "FlaskFountainFull", AzmeriUsedUp, "azmeriflaskrefill"),
-        Azmeri("fuel_resupply", "Fuel resupplies", "MemoryTear", AzmeriUsedUp, "azmerifuelresupply"),
-        Azmeri("light_bomb", "Light bombs", "MemoryTear", AzmeriUsedUp, "azmerilightbomb"),
-        Wisp("primalist", "Primal wisps", "LootFilterSmallCyanStar", "primalist", "primal"),
-        Wisp("voodoo", "Vodoo wisps", "LootFilterSmallPurpleStar", "voodoo", "vodoo"),
-        Wisp("warden", "Warden wisps", "LootFilterSmallYellowStar", "warden", "warden"),
+        Azmeri("altar", "祭坛", "IncursionCraftingBenchSacrifice", AzmeriActivated, "azmerialtarbase"),
+        Azmeri("buff_effigy", "增益神像", "DescensionShrine", AzmeriActivated, "azmeribuffeffigy"),
+        Azmeri("dust_converter", "尘埃转换器", "HarvestHorticraftingStation", AzmeriActivated, "azmeridustconverter"),
+        Azmeri("flask_refill", "药剂补充", "FlaskFountainFull", AzmeriUsedUp, "azmeriflaskrefill"),
+        Azmeri("fuel_resupply", "燃料补给", "MemoryTear", AzmeriUsedUp, "azmerifuelresupply"),
+        Azmeri("light_bomb", "闪光弹", "MemoryTear", AzmeriUsedUp, "azmerilightbomb"),
+        Wisp("primalist", "原始幽灵", "LootFilterSmallCyanStar", "primalist", "primal"),
+        Wisp("voodoo", "伏都幽灵", "LootFilterSmallPurpleStar", "voodoo", "vodoo"),
+        Wisp("warden", "守望幽灵", "LootFilterSmallYellowStar", "warden", "warden"),
     ];
 
     /// <summary>The objects of this game.</summary>
@@ -145,7 +145,7 @@ public sealed partial class MonsterIcons
             var files = item.Files.Select(path => GameTree.FindFile(root, path)).OfType<FileNode>().ToList();
             if (files.Count == 0)
             {
-                _notes.Add($"{item.Id}: none of its files, nothing changed");
+                _notes.Add($"{item.Id}：未找到文件，未作改动");
                 continue;
             }
             var ends = item.Ends ?? [];

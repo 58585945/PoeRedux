@@ -112,8 +112,8 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
     private readonly List<string> _notes = [];
 
     public override string Id => "monster-icons";
-    public override string Name => "Monster Icons";
-    public override string Description => "Monsters on the minimap";
+    public override string Name => "怪物图标";
+    public override string Description => "在小地图上显示怪物";
 
     /// <summary>The game this patch was made for; the icon list comes from its tables.</summary>
     public PoeGame Game => game;
@@ -191,12 +191,12 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
         // Bestiary beasts.
         var switches = new List<PatchSwitch>
         {
-            new("distant", "Unknown", Unchanged, OnByDefault: false),
-            new("normal", "Normal", Unchanged),
-            new("magic", "Magic", Unchanged),
-            new("rare", "Rare", Unchanged),
-            new("unique", "Unique", Unchanged),
-            new("bosses", "Bosses", Unchanged),
+            new("distant", "未知", Unchanged, OnByDefault: false),
+            new("normal", "普通", Unchanged),
+            new("magic", "魔法", Unchanged),
+            new("rare", "稀有", Unchanged),
+            new("unique", "传奇", Unchanged),
+            new("bosses", "首领", Unchanged),
         };
         foreach (var group in Objects)
             switches.Add(new(group.Id, group.Name, Unchanged, OnByDefault: group.Kind != ObjectKind.Beast));
@@ -214,7 +214,7 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
         var icons = ReadIds(root, MinimapIconPictures.TablePath(game));
         if (stats is null || icons is null)
         {
-            _notes.Add("stats.datc64 or minimapicons.datc64 not found, nothing changed");
+            _notes.Add("stats.datc64 或 minimapicons.datc64 未找到，未作改动");
             return;
         }
         var iconRows = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -229,15 +229,15 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
             if (iconRows.ContainsKey(picked))
                 return picked;
             if (picked != fallback)
-                _notes.Add($"no minimap icon {picked}, {fallback} used");
+                _notes.Add($"未找到小地图图标 {picked}，已使用 {fallback}");
             if (iconRows.ContainsKey(fallback))
                 return fallback;
-            _notes.Add($"no minimap icon {fallback}");
+            _notes.Add($"未找到小地图图标 {fallback}");
             return null;
         }
         var hasIconStat = stats.Contains("monster_minimap_icon");
         if (!hasIconStat)
-            _notes.Add("no stat monster_minimap_icon");
+            _notes.Add("缺少属性 monster_minimap_icon");
 
         var markerType = game == PoeGame.PoE2 ? Poe2MarkerType : Poe1MarkerType;
         var markerPath = OtFile.Key(markerType) + ".ot";
@@ -255,7 +255,7 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
             var missing = new[] { MonsterFile, CharacterFile, markerPath }.Concat(trackerPaths)
                 .FirstOrDefault(path => GameTree.FindFile(root, path) is null);
             if (missing is not null)
-                _notes.Add($"monsters by rarity: no {missing}, nothing changed");
+                _notes.Add($"按稀有度显示怪物：未找到 {missing}，未作改动");
             else
             {
                 var monsterScript = MonsterScript(markerType, farIcon);
@@ -284,7 +284,7 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
             {
                 var blockKeepsOrder = LifeBarBlockKeepsOrder(root);
                 if (!blockKeepsOrder)
-                    _notes.Add("bosses: bosslifebar.ot left as it is, a Stats block there would change a monster's component order");
+                    _notes.Add("首领：bosslifebar.ot 保持原样，其中的 Stats 块会改变怪物的组件顺序");
                 plan.Add(lifeBar, Utf16.Edit(text =>
                     text.Contains(Marker, StringComparison.Ordinal) ? null
                     : AddStat(text, line) ?? (blockKeepsOrder ? AddStatsBlock(text, line) : null)));
@@ -295,7 +295,7 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
         if (Objects.Any(o => on.Contains(o.Id)))
         {
             if (GameTree.FindFile(root, markerPath) is null)
-                _notes.Add($"objects: no {markerType}, nothing changed");
+                _notes.Add($"物件：未找到 {markerType}，未作改动");
             else if (CollectObjects(root, plan, on, markerType, PickedIcon) && !monsterScriptAdded
                      && hasIconStat && GameTree.FindFile(root, MonsterFile) is { } monsterFile)
             {

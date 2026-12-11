@@ -40,7 +40,7 @@ public sealed partial class IconChoiceViewModel : ObservableObject
     {
         _owner = owner;
         _switchId = switchId;
-        Title = "Icon for " + switchName.ToLowerInvariant();
+        Title = "适用于 " + switchName.ToLowerInvariant() + " 的图标";
     }
 
     public string Title { get; }
@@ -136,13 +136,13 @@ public sealed partial class MonsterIconsViewModel : SettingsViewModel
             section.Refresh();
         NotifyChanged();
     }
-    public override string Summary => $"{Patch.OnSwitches.Count()} of {Patch.Switches.Count}";
+    public override string Summary => $"{Patch.OnSwitches.Count()} / {Patch.Switches.Count}";
 
     /// <summary>Every icon of the game file, empty until <see cref="LoadIconsAsync"/> has read them.</summary>
     public IReadOnlyList<IconViewModel> Icons { get; private set; } = [];
 
     private bool _loadingIcons;
-    [ObservableProperty] public partial string? IconsNote { get; set; } = "Choose the game file to see the icons.";
+    [ObservableProperty] public partial string? IconsNote { get; set; } = "选择游戏文件以查看图标。";
 
     internal IconViewModel? Find(string name) => _byName.GetValueOrDefault(name);
 
@@ -162,7 +162,7 @@ public sealed partial class MonsterIconsViewModel : SettingsViewModel
         var path = _gamePath();
         if (path is null)
         {
-            IconsNote = "Choose the game file to see the icons.";
+            IconsNote = "选择游戏文件以查看图标。";
             RefreshChoices();
             return;
         }
@@ -170,7 +170,7 @@ public sealed partial class MonsterIconsViewModel : SettingsViewModel
             return;
 
         _loadingIcons = true;
-        IconsNote = "Reading icons from the game file…";
+        IconsNote = "正在从游戏文件读取图标…";
         RefreshChoices();
         try
         {
@@ -184,11 +184,11 @@ public sealed partial class MonsterIconsViewModel : SettingsViewModel
             Icons = icons;
             _byName = icons.GroupBy(i => i.Name, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
             _loadedFor = path;
-            IconsNote = problem is null ? null : "Could not read the icon pictures, so the list shows names: " + problem;
+            IconsNote = problem is null ? null : "无法读取图标图片，列表仅显示名称：" + problem;
         }
         catch (Exception e)
         {
-            IconsNote = "Could not read the icons: " + e.Message;
+            IconsNote = "无法读取图标：" + e.Message;
         }
         finally
         {

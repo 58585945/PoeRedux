@@ -7,8 +7,8 @@ namespace PoeRedux.Patches;
 public class AtlasFog : IPatch
 {
     public string Id => "atlas-fog";
-    public string Name => "Atlas Fog";
-    public string Description => "No fog over the Atlas";
+    public string Name => "图集迷雾";
+    public string Description => "图集上不再有迷雾";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {
