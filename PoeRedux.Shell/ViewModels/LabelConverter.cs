@@ -10,9 +10,9 @@ public sealed class LabelConverter : IValueConverter
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
     {
-        LineFilter.All => "All lines",
-        LineFilter.Colored => "Colored",
-        LineFilter.NotColored => "Not colored",
+        LineFilter.All => "全部行",
+        LineFilter.Colored => "已着色",
+        LineFilter.NotColored => "未着色",
         _ => value?.ToString(),
     };
 
